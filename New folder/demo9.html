@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government College Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Navigation */
+        .portal-main-nav {
+            background: linear-gradient(135deg, #0F6B37 0%, #198754 100%);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .portal-nav-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .portal-nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .portal-nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 16px 18px;
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .portal-nav-menu a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .portal-menu-toggle-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Top Bar */
+        .portal-header-bar {
+            background-color: #f8f9fa;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .portal-header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .portal-header-left-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .portal-gov-emblem-icon {
+            width: 50px;
+            height: 50px;
+            background: #0F6B37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .portal-title-section h1 {
+            font-size: 22px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .portal-title-section p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .portal-header-right-section {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .portal-font-size-control {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .portal-auth-button {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .portal-login-button {
+            background-color: #0F6B37;
+            color: white;
+        }
+
+        .portal-register-button {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* Hero Section */
+        .portal-hero-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr 320px;
+            gap: 25px;
+        }
+
+        /* Principal Card */
+        .portal-principal-profile-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .portal-principal-photo-frame {
+            width: 150px;
+            height: 180px;
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            margin: 0 auto 15px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .portal-principal-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portal-principal-details h3 {
+            font-size: 18px;
+            color: #0F6B37;
+            margin-bottom: 5px;
+        }
+
+        .portal-principal-details p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .portal-principal-contact-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .portal-principal-contact-section p {
+            font-size: 12px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        /* Slider */
+        .portal-image-slider-wrapper {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .portal-image-slider-display {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .portal-slider-slide-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .portal-slider-slide-item.active-slide {
+            opacity: 1;
+        }
+
+        .portal-slider-text-content {
+            padding: 20px 30px;
+            text-align: center;
+            background: white;
+        }
+
+        .portal-slider-text-content h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .portal-slider-text-content p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .portal-slider-dots-navigation {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .portal-slider-dot-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .portal-slider-dot-indicator.active-dot {
+            background: white;
+        }
+
+        /* Notifications Panel */
+        .portal-notifications-sidebar {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .portal-notifications-header-bar {
+            background: linear-gradient(135deg, #0F6B37, #198754);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .portal-notifications-header-bar h3 {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .portal-notifications-list-container {
+            max-height: 340px;
+            overflow-y: auto;
+        }
+
+        .portal-notification-single-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            gap: 12px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .portal-notification-single-item:hover {
+            background: #f8f9fa;
+        }
+
+        .portal-notification-icon-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .portal-notification-icon-badge.badge-green { background: #E8F5E9; }
+        .portal-notification-icon-badge.badge-orange { background: #FFF3E0; }
+        .portal-notification-icon-badge.badge-red { background: #FFEBEE; }
+
+        .portal-notification-text-info {
+            flex: 1;
+        }
+
+        .portal-notification-text-info h4 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .portal-notification-text-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Services Section */
+        .portal-services-main-section {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .portal-services-grid-layout {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .portal-service-item-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .portal-service-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .portal-service-icon-container {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .portal-service-item-card h3 {
+            font-size: 16px;
+            color: #0F6B37;
+            font-weight: 600;
+        }
+
+        /* Announcement Bar */
+        .portal-announcement-ticker-bar {
+            background: linear-gradient(135deg, #0F6B37, #198754);
+            color: white;
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .portal-announcement-scrolling-content {
+            display: flex;
+            animation: scroll-announcements 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .portal-announcement-text-item {
+            padding: 0 50px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes scroll-announcements {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Footer */
+        .portal-footer-section {
+            background: linear-gradient(135deg, #043B1D, #0F6B37);
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .portal-footer-columns-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .portal-footer-single-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .portal-footer-single-column ul {
+            list-style: none;
+        }
+
+        .portal-footer-single-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .portal-footer-single-column a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .portal-footer-single-column a:hover {
+            color: white;
+        }
+
+        .portal-footer-bottom-info {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .portal-hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .portal-services-grid-layout {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .portal-footer-columns-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portal-nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #0F6B37;
+                flex-direction: column;
+            }
+
+            .portal-nav-menu.menu-active {
+                display: flex;
+            }
+
+            .portal-menu-toggle-btn {
+                display: block;
+            }
+
+            .portal-services-grid-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .portal-footer-columns-container {
+                grid-template-columns: 1fr;
+            }
+
+            .portal-slider-text-content h2 {
+                font-size: 18px;
+            }
+
+            .portal-slider-text-content p {
+                font-size: 13px;
+            }
+
+            .portal-header-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="portal-main-nav">
+        <div class="portal-nav-wrapper">
+            <ul class="portal-nav-menu" id="mainNavigationMenu">
+                <li><a href="#home">abc</a></li>
+                <li><a href="#about">xyz</a></li>
+                <li><a href="#admissions">pqr</a></li>
+                <li><a href="#services">lmn</a></li>
+                <li><a href="#online">def</a></li>
+                <li><a href="#status">ghi</a></li>
+                <li><a href="#notices">jkl</a></li>
+                <li><a href="#downloads">mno</a></li>
+                <li><a href="#contact">stu</a></li>
+            </ul>
+            <button class="portal-menu-toggle-btn" onclick="toggleNavigationMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Top Bar -->
+    <div class="portal-header-bar">
+        <div class="portal-header-container">
+            <div class="portal-header-left-section">
+                <div class="portal-gov-emblem-icon">🎖️</div>
+                <div class="portal-title-section">
+                    <h1>abc</h1>
+                    <p>xyz</p>
+                </div>
+            </div>
+            <div class="portal-header-right-section">
+                <button class="portal-font-size-control">A</button>
+                <button class="portal-font-size-control">A+</button>
+                <button class="portal-auth-button portal-login-button">Login</button>
+                <button class="portal-auth-button portal-register-button">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="portal-hero-container">
+        <!-- Principal Card -->
+        <div class="portal-principal-profile-card">
+            <div class="portal-principal-photo-frame">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 180'%3E%3Crect fill='%234CAF50' width='150' height='180'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='60' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E" alt="Principal">
+            </div>
+            <div class="portal-principal-details">
+                <h3>abc</h3>
+                <p>xyz</p>
+                <div class="portal-principal-contact-section">
+                    <p>📞 +91 9876543210</p>
+                    <p>✉️ abc@xyz.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider -->
+        <div class="portal-image-slider-wrapper">
+            <div class="portal-image-slider-display" id="imageSliderDisplay">
+                <div class="portal-slider-slide-item active-slide" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1200&h=800&fit=crop');"></div>
+                <div class="portal-slider-slide-item" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&h=800&fit=crop');"></div>
+                <div class="portal-slider-slide-item" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=1200&h=800&fit=crop');"></div>
+            </div>
+            <div class="portal-slider-dots-navigation" id="sliderDotsContainer"></div>
+            <div class="portal-slider-text-content">
+                <h2 id="sliderMainTitle">abc</h2>
+                <p id="sliderSubDescription">xyz</p>
+            </div>
+        </div>
+
+        <!-- Notifications Panel -->
+        <div class="portal-notifications-sidebar">
+            <div class="portal-notifications-header-bar">
+                <h3>🔔 Latest Notifications</h3>
+                <span>◀ ▶</span>
+            </div>
+            <div class="portal-notifications-list-container">
+                <div class="portal-notification-single-item">
+                    <div class="portal-notification-icon-badge badge-green">📅</div>
+                    <div class="portal-notification-text-info">
+                        <h4>abc</h4>
+                        <p>xyz</p>
+                    </div>
+                </div>
+                <div class="portal-notification-single-item">
+                    <div class="portal-notification-icon-badge badge-green">🎓</div>
+                    <div class="portal-notification-text-info">
+                        <h4>pqr</h4>
+                        <p>lmn</p>
+                    </div>
+                </div>
+                <div class="portal-notification-single-item">
+                    <div class="portal-notification-icon-badge badge-orange">📊</div>
+                    <div class="portal-notification-text-info">
+                        <h4>def</h4>
+                        <p>ghi</p>
+                    </div>
+                </div>
+                <div class="portal-notification-single-item">
+                    <div class="portal-notification-icon-badge badge-red">📢</div>
+                    <div class="portal-notification-text-info">
+                        <h4>jkl</h4>
+                        <p>mno</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="portal-services-main-section">
+        <div class="portal-services-grid-layout">
+            <div class="portal-service-item-card">
+                <div class="portal-service-icon-container">📋</div>
+                <h3>abc</h3>
+            </div>
+            <div class="portal-service-item-card">
+                <div class="portal-service-icon-container">📊</div>
+                <h3>xyz</h3>
+            </div>
+            <div class="portal-service-item-card">
+                <div class="portal-service-icon-container">📄</div>
+                <h3>pqr</h3>
+            </div>
+            <div class="portal-service-item-card">
+                <div class="portal-service-icon-container">🆔</div>
+                <h3>lmn</h3>
+            </div>
+            <div class="portal-service-item-card">
+                <div class="portal-service-icon-container">📚</div>
+                <h3>def</h3>
+            </div>
+            <div class="portal-service-item-card">
+                <div class="portal-service-icon-container">✅</div>
+                <h3>ghi</h3>
+            </div>
+            <div class="portal-service-item-card">
+                <div class="portal-service-icon-container">🎓</div>
+                <h3>jkl</h3>
+            </div>
+            <div class="portal-service-item-card">
+                <div class="portal-service-icon-container">💳</div>
+                <h3>mno</h3>
+            </div>
+        </div>
+
+        <!-- Announcement Bar -->
+        <div class="portal-announcement-ticker-bar">
+            <div class="portal-announcement-scrolling-content" id="announcementScrollingContent">
+                <div class="portal-announcement-text-item">📢 abc</div>
+                <div class="portal-announcement-text-item">🎓 xyz</div>
+                <div class="portal-announcement-text-item">📅 pqr</div>
+                <div class="portal-announcement-text-item">🏆 lmn</div>
+                <div class="portal-announcement-text-item">📢 def</div>
+                <div class="portal-announcement-text-item">🎓 ghi</div>
+                <div class="portal-announcement-text-item">📅 jkl</div>
+                <div class="portal-announcement-text-item">🏆 mno</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="portal-footer-section">
+        <div class="portal-footer-columns-container">
+            <div class="portal-footer-single-column">
+                <h3>abc</h3>
+                <ul>
+                    <li><a href="#">xyz</a></li>
+                    <li><a href="#">pqr</a></li>
+                    <li><a href="#">lmn</a></li>
+                </ul>
+            </div>
+            <div class="portal-footer-single-column">
+                <h3>def</h3>
+                <ul>
+                    <li><a href="#">ghi</a></li>
+                    <li><a href="#">jkl</a></li>
+                    <li><a href="#">mno</a></li>
+                </ul>
+            </div>
+            <div class="portal-footer-single-column">
+                <h3>stu</h3>
+                <ul>
+                    <li><a href="#">vwx</a></li>
+                    <li><a href="#">yza</a></li>
+                    <li><a href="#">bcd</a></li>
+                </ul>
+            </div>
+            <div class="portal-footer-single-column">
+                <h3>efg</h3>
+                <ul>
+                    <li><a href="#">hij</a></li>
+                    <li><a href="#">klm</a></li>
+                    <li><a href="#">nop</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="portal-footer-bottom-info">
+            <p>qrs</p>
+            <p>tuv</p>
+        </div>
+    </footer>
+
+    <script>
+        // Slider functionality
+        let currentSlideIndex = 0;
+        const allSlideItems = document.querySelectorAll('.portal-slider-slide-item');
+        const sliderDotsContainer = document.getElementById('sliderDotsContainer');
+        const sliderMainTitle = document.getElementById('sliderMainTitle');
+        const sliderSubDescription = document.getElementById('sliderSubDescription');
+
+        // Slide content data
+        const sliderContentData = [
+            {
+                title: "abc",
+                desc: "xyz"
+            },
+            {
+                title: "pqr",
+                desc: "lmn"
+            },
+            {
+                title: "def",
+                desc: "ghi"
+            }
+        ];
+
+        // Create dots
+        allSlideItems.forEach((_, index) => {
+            const dotElement = document.createElement('div');
+            dotElement.className = 'portal-slider-dot-indicator' + (index === 0 ? ' active-dot' : '');
+            dotElement.onclick = () => navigateToSlide(index);
+            sliderDotsContainer.appendChild(dotElement);
+        });
+
+        const allDotIndicators = document.querySelectorAll('.portal-slider-dot-indicator');
+
+        function displaySlide(slideNumber) {
+            allSlideItems.forEach(slide => slide.classList.remove('active-slide'));
+            allDotIndicators.forEach(dot => dot.classList.remove('active-dot'));
+            
+            currentSlideIndex = (slideNumber + allSlideItems.length) % allSlideItems.length;
+            
+            allSlideItems[currentSlideIndex].classList.add('active-slide');
+            allDotIndicators[currentSlideIndex].classList.add('active-dot');
+            
+            // Update title and description
+            sliderMainTitle.textContent = sliderContentData[currentSlideIndex].title;
+            sliderSubDescription.textContent = sliderContentData[currentSlideIndex].desc;
+        }
+
+        function advanceToNextSlide() {
+            displaySlide(currentSlideIndex + 1);
+        }
+
+        function navigateToSlide(slideNumber) {
+            displaySlide(slideNumber);
+        }
+
+        // Auto slide
+        setInterval(advanceToNextSlide, 5000);
+
+        // Mobile menu toggle
+        function toggleNavigationMenu() {
+            const mainNavMenu = document.getElementById('mainNavigationMenu');
+            mainNavMenu.classList.toggle('menu-active');
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetElement = document.querySelector(this.getAttribute('href'));
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                    if (window.innerWidth <= 768) {
+                        toggleNavigationMenu();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
